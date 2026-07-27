@@ -217,7 +217,7 @@ Honor /knowledge/do-not-touch.
 
 > **Legacy isn't bad code. It's load-bearing code. We make it readable, reviewable, and ready for the next 20 years.**
 
-🔗 [github.com/washington-dcyf-u04_clabs/cw-legacy-codeagent](https://github.com/washington-dcyf-u04_clabs/cw-legacy-codeagent)
+🔗 [github.com/nprasann/cw-legacy-codeagent](https://github.com/nprasann/cw-legacy-codeagent)
 
 > **Speaker notes (≈25s)**
 > In thirty days we ship the knowledge ingestor — drop a PDF in, get a headered markdown file out. In ninety, we wire in static analyzers and a characterization-test generator. Beyond that, mainframe and ETL stacks, a GitHub Actions PR reviewer, and voice-mode SME capture. To close: legacy isn't bad code, it's load-bearing code. We make it readable, reviewable, and ready for the next twenty years. Repo's open. Thank you.

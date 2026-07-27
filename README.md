@@ -4,7 +4,7 @@ Child Welfare Policy Assistant is a hackathon proof of concept for the Washingto
 
 This repository is built for the Washington State Agency-Wide AI Code Camp. It is intentionally small, readable, and demo-friendly: a FastAPI backend, a vanilla HTML/JavaScript frontend, file-based grounding sources, mocked SQL data, and GitHub Copilot agent instructions.
 
-> This project will be added to the Awesome GitHub Copilot Project list: [LINK NEEDED]
+> This project will be added to the Awesome GitHub Copilot Project list: https://awesome-copilot.github.com
 
 ## What It Demonstrates
 

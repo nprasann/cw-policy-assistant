@@ -18,7 +18,11 @@ Initial commit message:
 Add CW Policy Assistant code camp materials
 ```
 
-Before publishing, replace `[LINK NEEDED]` in `README.md` and `docs/wa-ai-code-camp-pitch-deck.txt` with the final Awesome GitHub Copilot Project list link.
+Awesome GitHub Copilot Project list link used in the presentation materials:
+
+```text
+https://awesome-copilot.github.com
+```
 
 ## Contents Included
 
