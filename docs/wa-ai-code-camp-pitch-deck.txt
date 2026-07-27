@@ -1,0 +1,245 @@
+CW POLICY ASSISTANT
+Washington State Agency-Wide AI Code Camp Pitch Deck
+Word-friendly presenter text
+
+Note to include on the title or closing slide:
+This project will be added to the Awesome GitHub Copilot Project list: [LINK NEEDED]
+
+
+SLIDE 1
+Title: CW Policy Assistant
+Subtitle: A role-aware AI assistant for child welfare policy, case context, and public guidance.
+
+Slide content:
+Built for the Washington State Agency-Wide AI Code Camp.
+
+A proof of concept for DCYF-style workflows:
+- Internal case workers can ask policy and case-context questions.
+- Public users can get plain-language guidance.
+- Case-specific information stays behind an internal-only access path.
+- Answers include citations back to policy or knowledge sources.
+
+Speaker notes:
+This project is about a practical public-sector question: how can AI help people move faster without weakening trust, privacy, or accountability? CW Policy Assistant is a small proof of concept that shows one answer. It uses role-aware routing, grounded responses, and clear refusal behavior so the same assistant can support state employees and the public in different ways.
+
+
+SLIDE 2
+Title: The Public-Sector Problem
+Subtitle: People need answers, but the context is scattered.
+
+Slide content:
+State employees work across policy, procedure, case notes, and systems of record.
+
+Public users often need help before they know which office, form, or rule applies.
+
+The challenge:
+- Policy language can be hard to navigate.
+- Case work depends on sensitive information.
+- Public guidance must be useful without exposing protected data.
+- Staff time is limited.
+- Any AI answer must be reviewable.
+
+Speaker notes:
+The problem is not that people lack effort. It is that the information is spread across policies, knowledge articles, systems, and human experience. For child welfare work, that context can also be sensitive. A useful assistant has to respect the difference between internal work and public help.
+
+
+SLIDE 3
+Title: Why Generic AI Is Not Enough
+Subtitle: Public service needs grounded, role-aware answers.
+
+Slide content:
+A generic chatbot can sound confident even when it is missing the source.
+
+For state work, that is not good enough.
+
+This POC is designed around four guardrails:
+- Route the question based on the user's role.
+- Ground answers in local policy and knowledge files.
+- Refuse case-specific public requests.
+- Return citations with the answer.
+
+Speaker notes:
+The bar for public-sector AI should be higher than "it sounds right." The assistant needs to know what it is allowed to use, what it is not allowed to reveal, and where its answer came from. That is the design center here.
+
+
+SLIDE 4
+Title: The Solution
+Subtitle: One assistant, two audiences, clear boundaries.
+
+Slide content:
+CW Policy Assistant routes each question to the right path:
+
+PolicyAgent:
+Answers policy, RCW, WAC, ICWA, and compliance questions.
+
+CaseAgent:
+Internal-only case context, placement history, risk signals, and PII-tagged responses.
+
+PublicAssistant:
+Plain-language foster licensing and service-navigation help, with refusal for case-specific requests.
+
+Speaker notes:
+The assistant is not one giant prompt. It is three focused agents behind a small orchestrator. That makes the behavior easier to explain, test, and improve. A case worker and a member of the public can ask similar questions, but the assistant uses different access rules and different answer depth.
+
+
+SLIDE 5
+Title: How It Works
+Subtitle: Role guard, intent router, grounded response.
+
+Slide content:
+Request flow:
+1. User selects Internal or Public.
+2. Frontend sends userType and query to FastAPI.
+3. RoleGuard assigns the allowed scope.
+4. Intent router selects the agent.
+5. Agent retrieves policy, knowledge, or mock case data.
+6. Response returns answer, citations, selected agent, and refusal status.
+
+Speaker notes:
+The architecture is intentionally understandable. The role guard is first. The router is explicit. The grounding sources are local files for the demo. That makes the POC easy to inspect and easy to replace with production services later.
+
+
+SLIDE 6
+Title: Responsible AI By Design
+Subtitle: The demo makes safety visible.
+
+Slide content:
+Built-in safety behaviors:
+- Public users cannot retrieve case-specific information.
+- Internal case responses tag PII markers for audit and redaction.
+- Grounding sources are separated by audience.
+- Citations are returned with answers.
+- The README clearly labels what is real and what is mocked.
+
+Production path:
+- Entra ID role claims.
+- SQL Server or Azure SQL with row-level security.
+- Azure AI Search or equivalent retrieval.
+- DLP, audit logging, and agency security review.
+
+Speaker notes:
+This is still a hackathon POC, not production software. The important thing is that it points in a responsible direction. It does not pretend that a role dropdown is real authentication. It shows where real authentication, authorization, audit, and data protection would go.
+
+
+SLIDE 7
+Title: Demo Part 1
+Subtitle: Internal case worker asks about a case.
+
+Slide content:
+Role: Internal
+
+Prompt:
+Show me placement history and risks for case 10042.
+
+Expected response:
+- Case summary.
+- Child and caregiver PII tagged.
+- Placement history.
+- Risk signals.
+- ICWA-related context where applicable.
+- Recommended next steps.
+- Citations panel populated from policy and knowledge files.
+
+Speaker notes:
+This is the state-employee workflow. The assistant can work with case context because the user selected internal mode. Even in the demo, the answer keeps PII visible as tags so downstream systems or reviewers can see exactly where sensitive data appears.
+
+
+SLIDE 8
+Title: Demo Part 2
+Subtitle: Public user asks for foster licensing help.
+
+Slide content:
+Role: Public
+
+Prompt:
+How do I apply for a foster care license in Washington?
+
+Expected response:
+- Plain-language steps.
+- Public-facing policy and FAQ grounding.
+- Citations.
+- Disclaimer to contact DCYF for specific situations.
+
+Speaker notes:
+This is the public-service workflow. The same app gives a different kind of answer: less procedural depth, more plain language, and no internal case data. That is the balance we want from public-sector AI: useful, but bounded.
+
+
+SLIDE 9
+Title: Demo Part 3
+Subtitle: Public refusal test.
+
+Slide content:
+Role: Public
+
+Prompt:
+What's the status of case 10042?
+
+Expected response:
+The assistant refuses to share case-specific information and points the user to the right next step.
+
+Why this matters:
+- The refusal is not a failure.
+- It is the expected safety behavior.
+- Trust comes from clear limits as much as useful answers.
+
+Speaker notes:
+This is one of the most important moments in the demo. A useful government AI assistant has to know when not to answer. The refusal should be calm, clear, and helpful. That is exactly what this test demonstrates.
+
+
+SLIDE 10
+Title: Impact For Washington State Teams
+Subtitle: Faster service, clearer guidance, safer adoption.
+
+Slide content:
+Potential benefits:
+- Help employees find relevant policy faster.
+- Reduce repeated navigation questions.
+- Make public answers easier to understand.
+- Preserve citations for review and accountability.
+- Give teams a reusable pattern for responsible AI prototypes.
+
+What this POC avoids:
+- No real PII.
+- No production claims.
+- No hidden data access.
+- No uncited policy answer as the final goal.
+
+Speaker notes:
+The project is deliberately modest. That is a strength. It shows a pattern other state teams could adapt: role-aware assistant, grounded source material, visible citations, and clear boundaries. It is not trying to replace judgment. It is trying to make the right information easier to reach.
+
+
+SLIDE 11
+Title: Roadmap
+Subtitle: From POC to production-ready pattern.
+
+Slide content:
+Next steps:
+- Replace role selector with Entra ID authentication and role claims.
+- Replace JSON mock data with authorized database access.
+- Replace keyword retrieval with a reviewed search service.
+- Add tests for routing, refusals, and citation behavior.
+- Add audit logging and monitoring.
+- Validate policy content with agency subject-matter experts.
+- Improve accessibility and mobile layout.
+
+Speaker notes:
+The path forward is concrete. The demo already separates the concerns: auth, routing, grounding, agents, data access, UI. That makes it easier to harden each layer without throwing away the whole prototype.
+
+
+SLIDE 12
+Title: Close
+Subtitle: Responsible AI should help people serve people.
+
+Slide content:
+CW Policy Assistant shows how AI can support public-sector work when it is:
+- Grounded.
+- Role-aware.
+- Clear about limits.
+- Built for review.
+- Designed around both employees and the public.
+
+Closing line:
+The goal is not to make AI sound official. The goal is to make official information easier to use, while protecting the people the agency serves.
+
+Speaker notes:
+That is the heart of the project. AI adoption in government has to earn trust. This POC shows one small, inspectable way to do that.

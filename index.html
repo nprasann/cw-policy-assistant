@@ -1,0 +1,835 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CW Policy Assistant — Pitch Deck</title>
+  <style>
+    /* ---------- Reset + base ---------- */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      height: 100%;
+      font-family: "Segoe UI", "Inter", system-ui, -apple-system, sans-serif;
+      color: #0f172a;
+      background: #0b1020;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+    :root {
+      --bg-0: #0b1020;
+      --bg-1: #111a36;
+      --ink: #0f172a;
+      --ink-soft: #334155;
+      --paper: #f8fafc;
+      --paper-2: #ffffff;
+      --accent: #6366f1;
+      --accent-2: #06b6d4;
+      --accent-3: #f59e0b;
+      --good: #10b981;
+      --warn: #ef4444;
+      --line: rgba(148, 163, 184, 0.35);
+      --shadow-lg: 0 30px 60px -20px rgba(2, 6, 23, 0.45);
+      --shadow-md: 0 14px 30px -10px rgba(2, 6, 23, 0.25);
+    }
+
+    /* ---------- Slide container ---------- */
+    .deck {
+      scroll-snap-type: y mandatory;
+      height: 100vh;
+      overflow-y: scroll;
+    }
+    .slide {
+      scroll-snap-align: start;
+      min-height: 100vh;
+      width: 100%;
+      padding: 56px 7vw;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .slide-num {
+      position: absolute;
+      top: 24px;
+      right: 32px;
+      font-size: 13px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      opacity: 0.55;
+    }
+    .slide-tag {
+      position: absolute;
+      top: 24px;
+      left: 32px;
+      font-size: 13px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      font-weight: 600;
+      opacity: 0.7;
+    }
+
+    /* ---------- Themes ---------- */
+    .theme-dark { background: radial-gradient(1200px 600px at 15% 10%, #1e2a5e 0%, transparent 60%),
+                              radial-gradient(900px 500px at 85% 90%, #0e3a55 0%, transparent 60%),
+                              linear-gradient(140deg, #0b1020 0%, #111a36 100%);
+                  color: #e2e8f0; }
+    .theme-light { background:
+        radial-gradient(900px 500px at 90% 0%, rgba(99,102,241,0.10) 0%, transparent 60%),
+        radial-gradient(700px 400px at 0% 100%, rgba(6,182,212,0.10) 0%, transparent 60%),
+        linear-gradient(180deg, #f8fafc 0%, #eef2ff 100%);
+      color: var(--ink);
+    }
+    .theme-accent { background: linear-gradient(135deg, #6366f1 0%, #06b6d4 100%); color: #fff; }
+
+    /* ---------- Typography ---------- */
+    h1.display {
+      font-size: clamp(48px, 7vw, 96px);
+      line-height: 1.02;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 18px;
+    }
+    h2.section-h {
+      font-size: clamp(34px, 4.5vw, 60px);
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      line-height: 1.05;
+      margin-bottom: 18px;
+    }
+    h3.kicker {
+      font-size: 14px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--accent-2);
+      margin-bottom: 14px;
+    }
+    .theme-light h3.kicker { color: #4338ca; }
+    p.lede {
+      font-size: clamp(18px, 1.6vw, 24px);
+      line-height: 1.55;
+      max-width: 980px;
+      opacity: 0.92;
+    }
+    .hl { background: linear-gradient(180deg, transparent 60%, rgba(245, 158, 11, 0.35) 60%); padding: 0 4px; }
+    .gradtext {
+      background: linear-gradient(90deg, #818cf8, #22d3ee, #f59e0b);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    /* ---------- Cards / grid ---------- */
+    .grid { display: grid; gap: 22px; }
+    .grid-2 { grid-template-columns: repeat(2, 1fr); }
+    .grid-3 { grid-template-columns: repeat(3, 1fr); }
+    .grid-4 { grid-template-columns: repeat(4, 1fr); }
+    @media (max-width: 980px) {
+      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--paper-2);
+      color: var(--ink);
+      border-radius: 18px;
+      padding: 22px 22px 20px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid rgba(15, 23, 42, 0.06);
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+    .card.dark { background: rgba(255, 255, 255, 0.06); color: #e2e8f0; border-color: rgba(255,255,255,0.10); backdrop-filter: blur(6px); }
+    .card .icon {
+      width: 44px; height: 44px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px; margin-bottom: 12px;
+      background: linear-gradient(135deg, #6366f1, #06b6d4); color: white;
+    }
+    .card h4 { font-size: 19px; margin-bottom: 6px; font-weight: 700; }
+    .card p { font-size: 15px; line-height: 1.55; color: var(--ink-soft); }
+    .card.dark p { color: #cbd5e1; }
+    .card .stat { font-size: 40px; font-weight: 800; letter-spacing: -0.02em; }
+
+    /* ---------- Chips & pills ---------- */
+    .chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 12px; border-radius: 999px;
+      background: rgba(99,102,241,0.15); color: #c7d2fe;
+      font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+    }
+    .theme-light .chip { background: rgba(67,56,202,0.10); color: #4338ca; }
+    .chip.good { background: rgba(16,185,129,0.18); color: #6ee7b7; }
+    .chip.warn { background: rgba(239,68,68,0.18); color: #fca5a5; }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+
+    /* ---------- Diagram primitives ---------- */
+    .node {
+      background: #ffffff;
+      color: var(--ink);
+      border-radius: 14px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      text-align: center;
+      min-width: 140px;
+    }
+    .node small { display: block; color: var(--ink-soft); font-size: 12px; margin-top: 4px; }
+    .node.accent { background: linear-gradient(135deg, #6366f1, #06b6d4); color: white; border: none; }
+    .node.accent small { color: rgba(255,255,255,0.85); }
+    .node.warm  { background: linear-gradient(135deg, #f59e0b, #ef4444); color: white; border: none; }
+    .node.warm small { color: rgba(255,255,255,0.85); }
+    .node.ghost { background: rgba(255,255,255,0.06); color: #e2e8f0; border: 1px dashed rgba(255,255,255,0.25); backdrop-filter: blur(4px); }
+    .node.ghost small { color: #94a3b8; }
+
+    .arrow {
+      flex: 0 0 36px; height: 2px; background: linear-gradient(90deg, #94a3b8, #475569);
+      position: relative; margin: 0 6px; align-self: center;
+    }
+    .arrow::after {
+      content: ""; position: absolute; right: -2px; top: -5px;
+      border: 6px solid transparent; border-left-color: #475569;
+    }
+    .arrow.v { width: 2px; height: 36px; background: linear-gradient(180deg, #94a3b8, #475569); margin: 6px auto; }
+    .arrow.v::after { right: auto; top: auto; bottom: -2px; left: -5px; border: 6px solid transparent; border-top-color: #475569; }
+
+    .flow-row { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 4px; }
+    .flow-col { display: flex; flex-direction: column; align-items: center; }
+
+    /* ---------- Architecture layout ---------- */
+    .arch {
+      display: grid;
+      grid-template-rows: auto auto auto auto;
+      gap: 18px;
+      max-width: 1200px;
+      margin: 0 auto;
+      width: 100%;
+    }
+    .arch-row {
+      display: grid;
+      gap: 14px;
+      align-items: stretch;
+    }
+    .arch-row.r1 { grid-template-columns: 1fr; }
+    .arch-row.r2 { grid-template-columns: 1fr 1fr 1fr; }
+    .arch-row.r3 { grid-template-columns: repeat(3, 1fr); }
+    .arch-row.r4 { grid-template-columns: repeat(3, 1fr); }
+    @media (max-width: 900px) {
+      .arch-row.r2, .arch-row.r3, .arch-row.r4 { grid-template-columns: 1fr; }
+    }
+    .panel {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.10);
+      border-radius: 16px;
+      padding: 18px;
+      backdrop-filter: blur(6px);
+    }
+    .panel h5 { font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; color: #94a3b8; margin-bottom: 10px; }
+    .panel.accent { background: linear-gradient(135deg, rgba(99,102,241,0.30), rgba(6,182,212,0.20)); border-color: rgba(255,255,255,0.20); }
+    .panel.warm   { background: linear-gradient(135deg, rgba(245,158,11,0.25), rgba(239,68,68,0.18)); border-color: rgba(255,255,255,0.20); }
+    .panel-row { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    /* ---------- Grounding venn-ish ---------- */
+    .ground {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 26px;
+    }
+    .ground .pillar {
+      border-radius: 18px;
+      padding: 22px;
+      color: white;
+      min-height: 220px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      overflow: hidden;
+    }
+    .ground .pillar::before {
+      content: ""; position: absolute; inset: -40% -10% auto auto;
+      width: 280px; height: 280px; border-radius: 50%;
+      background: rgba(255,255,255,0.10); filter: blur(10px);
+    }
+    .ground .p1 { background: linear-gradient(135deg, #4338ca, #6366f1); }
+    .ground .p2 { background: linear-gradient(135deg, #0e7490, #06b6d4); }
+    .ground .p3 { background: linear-gradient(135deg, #b45309, #f59e0b); }
+    .ground h4 { font-size: 22px; font-weight: 800; margin-bottom: 6px; }
+    .ground p { font-size: 14px; line-height: 1.55; opacity: 0.95; }
+    .ground ul { margin-top: 12px; font-size: 13px; opacity: 0.95; list-style: none; }
+    .ground ul li { padding: 4px 0; border-top: 1px solid rgba(255,255,255,0.18); }
+
+    /* ---------- Bullets ---------- */
+    .bullets { list-style: none; display: grid; gap: 14px; margin-top: 18px; }
+    .bullets li {
+      display: grid; grid-template-columns: 32px 1fr; gap: 14px;
+      font-size: 18px; line-height: 1.5;
+    }
+    .bullets li::before {
+      content: ""; width: 14px; height: 14px; border-radius: 4px; margin-top: 8px;
+      background: linear-gradient(135deg, #6366f1, #06b6d4);
+    }
+
+    /* ---------- Tables ---------- */
+    table.crisp {
+      width: 100%; border-collapse: separate; border-spacing: 0;
+      background: rgba(255,255,255,0.04); border-radius: 14px; overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    table.crisp th, table.crisp td {
+      text-align: left; padding: 12px 14px; font-size: 14px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    table.crisp th { background: rgba(255,255,255,0.06); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; font-size: 12px; }
+    .theme-light table.crisp { background: white; border-color: rgba(15,23,42,0.08); }
+    .theme-light table.crisp th { background: #eef2ff; color: #4338ca; }
+    .theme-light table.crisp td, .theme-light table.crisp th { border-top-color: rgba(15,23,42,0.06); }
+
+    /* ---------- Footer / nav ---------- */
+    .footer {
+      position: fixed; right: 14px; bottom: 14px; z-index: 50;
+      display: flex; gap: 6px; align-items: center;
+      background: rgba(15,23,42,0.7); color: white; padding: 8px 10px;
+      border-radius: 999px; font-size: 12px; letter-spacing: 0.08em;
+      backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,0.12);
+    }
+    .footer button {
+      background: rgba(255,255,255,0.10); color: white; border: none;
+      width: 28px; height: 28px; border-radius: 50%; cursor: pointer;
+      font-size: 14px; display: flex; align-items: center; justify-content: center;
+    }
+    .footer button:hover { background: rgba(255,255,255,0.22); }
+    .progress {
+      position: fixed; top: 0; left: 0; height: 3px;
+      background: linear-gradient(90deg, #6366f1, #06b6d4, #f59e0b);
+      width: 0%; z-index: 60; transition: width .2s ease;
+    }
+
+    /* ---------- Animations ---------- */
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+    .slide > * { animation: fadeUp 0.7s ease both; }
+    .slide > *:nth-child(2) { animation-delay: .08s; }
+    .slide > *:nth-child(3) { animation-delay: .16s; }
+    .slide > *:nth-child(4) { animation-delay: .24s; }
+    .slide > *:nth-child(5) { animation-delay: .32s; }
+
+    /* ---------- Pill / KPI ---------- */
+    .kpi-row { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 18px; }
+    .kpi {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.10);
+      border-radius: 14px;
+      padding: 14px 18px;
+      min-width: 180px;
+    }
+    .kpi .v { font-size: 30px; font-weight: 800; }
+    .kpi .l { font-size: 12px; opacity: 0.75; letter-spacing: 0.14em; text-transform: uppercase; }
+
+    /* ---------- Code blocks ---------- */
+    .code {
+      background: #0b1224; color: #cbd5e1;
+      border: 1px solid rgba(255,255,255,0.10);
+      border-radius: 12px; padding: 14px 16px;
+      font-family: "Cascadia Code", Consolas, monospace; font-size: 13px; line-height: 1.55;
+      white-space: pre-wrap;
+    }
+
+    /* ---------- Two-col layout ---------- */
+    .cols { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 36px; align-items: center; }
+    @media (max-width: 980px) { .cols { grid-template-columns: 1fr; } }
+
+    /* ---------- Logo mark ---------- */
+    .mark {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 6px 12px; border-radius: 999px;
+      background: rgba(255,255,255,0.10);
+      font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 700;
+    }
+    .mark .dot { width: 10px; height: 10px; border-radius: 50%; background: linear-gradient(135deg, #6366f1, #06b6d4); box-shadow: 0 0 14px #6366f1; }
+
+    /* ---------- Closing ---------- */
+    .closing-cta {
+      display: inline-flex; gap: 10px; align-items: center;
+      padding: 14px 22px; border-radius: 999px;
+      background: rgba(255,255,255,0.16); color: white;
+      font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.25);
+    }
+  </style>
+</head>
+<body>
+  <div class="progress" id="progress"></div>
+  <div class="deck" id="deck">
+
+    <!-- ============== 1. TITLE ============== -->
+    <section class="slide theme-dark" id="s1">
+      <span class="slide-tag">WA · DCYF Hackathon</span>
+      <span class="slide-num">01 / 11</span>
+      <span class="mark"><span class="dot"></span> CW Policy Assistant</span>
+      <h1 class="display">A grounded AI co-pilot for <span class="gradtext">child welfare</span>.</h1>
+      <p class="lede">
+        One assistant. Two audiences. Zero hallucinations.
+        Built for Washington State case workers <em>and</em> the families they serve —
+        with role-based PII gating, statute-grade citations, and ICWA-first design.
+      </p>
+      <div class="kpi-row">
+        <div class="kpi"><div class="v">3</div><div class="l">Specialized Agents</div></div>
+        <div class="kpi"><div class="v">2</div><div class="l">Role-Gated Modes</div></div>
+        <div class="kpi"><div class="v">100%</div><div class="l">Grounded Answers</div></div>
+        <div class="kpi"><div class="v">ICWA</div><div class="l">First-Class Signal</div></div>
+      </div>
+    </section>
+
+    <!-- ============== 2. PROBLEM ============== -->
+    <section class="slide theme-light" id="s2">
+      <span class="slide-tag">The Problem</span>
+      <span class="slide-num">02 / 11</span>
+      <h3 class="kicker">Two audiences. One overwhelmed system.</h3>
+      <h2 class="section-h">Policy is everywhere. <span class="hl">Answers aren't.</span></h2>
+      <div class="grid grid-3" style="margin-top: 28px;">
+        <div class="card">
+          <div class="icon">⚖️</div>
+          <h4>Case workers drown in policy</h4>
+          <p>RCW, WAC, ICWA, federal Title IV-E, agency practice guides — spread across PDFs, intranets, and tribal protocols. Finding the right rule for the right case eats hours per week.</p>
+        </div>
+        <div class="card">
+          <div class="icon">👨‍👩‍👧</div>
+          <h4>Families can't navigate services</h4>
+          <p>Prospective foster parents, kin caregivers, and reporters struggle to understand eligibility, timelines, and how to even start. Answers exist — but not in plain language.</p>
+        </div>
+        <div class="card">
+          <div class="icon">🛡️</div>
+          <h4>PII is one wrong query away</h4>
+          <p>Generic AI chatbots can't distinguish "Maria the case worker" from "Jordan the public applicant" — and don't know what ICWA, tribal data, or Category-4 confidential means.</p>
+        </div>
+      </div>
+      <p class="lede" style="margin-top: 26px;">
+        DCYF needs an assistant that knows <strong>who is asking</strong>, <strong>what they're allowed to see</strong>, and <strong>cites every word it says</strong>.
+      </p>
+    </section>
+
+    <!-- ============== 3. SOLUTION ============== -->
+    <section class="slide theme-dark" id="s3">
+      <span class="slide-tag">The Solution</span>
+      <span class="slide-num">03 / 11</span>
+      <h3 class="kicker">CW Policy Assistant</h3>
+      <h2 class="section-h">One assistant. <span class="gradtext">Two doors.</span> Every answer grounded.</h2>
+
+      <div class="cols" style="margin-top: 24px;">
+        <div>
+          <ul class="bullets">
+            <li><strong>Role-aware routing</strong> — Internal and Public modes are different products under one orchestrator.</li>
+            <li><strong>Grounded-only generation</strong> — every claim cites a source: RCW / WAC / federal statute / DCYF practice doc.</li>
+            <li><strong>PII gated at the edge</strong> — Role Guard rejects out-of-scope requests before the model ever sees them.</li>
+            <li><strong>ICWA-aware by design</strong> — tribal sovereignty surfaces as a first-class signal in placement and case logic.</li>
+            <li><strong>Pluggable cloud path</strong> — swap mocks for Azure OpenAI, Azure AI Search, Azure SQL, and Entra ID.</li>
+          </ul>
+        </div>
+        <div class="panel accent">
+          <h5>Live Capabilities</h5>
+          <table class="crisp">
+            <thead>
+              <tr><th>Capability</th><th>Internal</th><th>Public</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Policy Q&amp;A</td><td>Full depth</td><td>Plain language</td></tr>
+              <tr><td>Case &amp; PII lookup</td><td>✅</td><td>❌ Refused</td></tr>
+              <tr><td>Placement risk insights</td><td>✅</td><td>❌</td></tr>
+              <tr><td>Foster licensing help</td><td>✅</td><td>✅</td></tr>
+              <tr><td>FAQs / navigation</td><td>✅</td><td>✅</td></tr>
+              <tr><td>Compliance interpretation</td><td>Statute-grade</td><td>Plain English</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============== 4. ARCHITECTURE ============== -->
+    <section class="slide theme-dark" id="s4">
+      <span class="slide-tag">Architecture</span>
+      <span class="slide-num">04 / 11</span>
+      <h3 class="kicker">System Blueprint</h3>
+      <h2 class="section-h">A clean stack. <span class="gradtext">Three tiers.</span> One orchestrator.</h2>
+
+      <div class="arch" style="margin-top: 22px;">
+        <!-- Row 1: Frontend -->
+        <div class="arch-row r1">
+          <div class="panel">
+            <h5>Frontend · Vanilla HTML / JS</h5>
+            <div class="panel-row">
+              <div class="node">Role Selector<small>Internal · Public</small></div>
+              <div class="node">Chat UI<small>Citations · Scope</small></div>
+            </div>
+          </div>
+        </div>
+        <div style="text-align:center;"><div class="arrow v"></div></div>
+
+        <!-- Row 2: Orchestrator -->
+        <div class="arch-row r1">
+          <div class="panel accent">
+            <h5>Backend Orchestrator · FastAPI</h5>
+            <div class="panel-row">
+              <div class="node accent">Role Guard<small>RBAC · Scope</small></div>
+              <div class="node accent">Intent Router<small>Classify query</small></div>
+              <div class="node accent">Agent Dispatcher<small>Pick agent + skill</small></div>
+              <div class="node accent">PII Redactor<small>Public post-process</small></div>
+            </div>
+          </div>
+        </div>
+        <div style="text-align:center;"><div class="arrow v"></div></div>
+
+        <!-- Row 3: Agents -->
+        <div class="arch-row r3">
+          <div class="panel warm">
+            <h5>PolicyAgent</h5>
+            <p style="font-size:14px; color:#fff; opacity:0.95;">RCW / WAC / Federal &amp; ICWA. Public + Internal.</p>
+          </div>
+          <div class="panel warm">
+            <h5>CaseAgent</h5>
+            <p style="font-size:14px; color:#fff; opacity:0.95;">Case data + risk insights. Internal only.</p>
+          </div>
+          <div class="panel warm">
+            <h5>PublicAssistant</h5>
+            <p style="font-size:14px; color:#fff; opacity:0.95;">FAQs, licensing, crisis-aware. Public only.</p>
+          </div>
+        </div>
+        <div style="text-align:center;"><div class="arrow v"></div></div>
+
+        <!-- Row 4: Grounding -->
+        <div class="arch-row r3">
+          <div class="panel">
+            <h5>Policies</h5>
+            <p style="font-size:14px; opacity:0.9;">data/policies/*.md — RCW 26.44, WAC 110-148, ICWA</p>
+          </div>
+          <div class="panel">
+            <h5>Knowledge</h5>
+            <p style="font-size:14px; opacity:0.9;">data/knowledge/*.md — FAQs, tribal tips, best practices</p>
+          </div>
+          <div class="panel">
+            <h5>Case Data (Mocked SQL)</h5>
+            <p style="font-size:14px; opacity:0.9;">data/sql/* — cases, children, placements, visits</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============== 5. AGENT SYSTEM ============== -->
+    <section class="slide theme-light" id="s5">
+      <span class="slide-tag">Agent System</span>
+      <span class="slide-num">05 / 11</span>
+      <h3 class="kicker">Three specialists. One mission.</h3>
+      <h2 class="section-h">Purpose-built agents, <span class="hl">not a single super-bot.</span></h2>
+
+      <div class="grid grid-3" style="margin-top: 28px;">
+        <div class="card">
+          <div class="icon" style="background: linear-gradient(135deg, #4338ca, #6366f1);">⚖️</div>
+          <h4>PolicyAgent</h4>
+          <p>Statute-grade compliance reasoning. Maps natural-language scenarios to RCW, WAC, federal code, and ICWA — with inline citations and verdicts (compliant / non-compliant / insufficient).</p>
+          <div class="chip-row">
+            <span class="chip">RCW</span><span class="chip">WAC</span><span class="chip">ICWA</span><span class="chip">Public + Internal</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="icon" style="background: linear-gradient(135deg, #0e7490, #06b6d4);">🗂️</div>
+          <h4>CaseAgent</h4>
+          <p>Joins case + child + placement + visit data, surfaces risk signals, drafts active-efforts entries, and recommends next placements — all cross-cited to policy.</p>
+          <div class="chip-row">
+            <span class="chip">PII-aware</span><span class="chip">SQL grounding</span><span class="chip">Internal only</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="icon" style="background: linear-gradient(135deg, #b45309, #f59e0b);">💬</div>
+          <h4>PublicAssistant</h4>
+          <p>8th-grade reading level. Warm, supportive, never condescending. Walks families through foster licensing, mandated reporting, and service navigation. Crisis-aware.</p>
+          <div class="chip-row">
+            <span class="chip">Plain language</span><span class="chip">Crisis banners</span><span class="chip">No PII</span>
+          </div>
+        </div>
+      </div>
+
+      <p class="lede" style="margin-top: 26px;">
+        Each agent has its own <strong>prompt library</strong>, its own <strong>grounding scope</strong>, and its own <strong>refusal rules</strong> — enforced by the orchestrator, not by the model.
+      </p>
+    </section>
+
+    <!-- ============== 6. SKILLS LAYER ============== -->
+    <section class="slide theme-dark" id="s6">
+      <span class="slide-tag">Skills Layer</span>
+      <span class="slide-num">06 / 11</span>
+      <h3 class="kicker">Composable capabilities</h3>
+      <h2 class="section-h">Skills are the <span class="gradtext">verbs</span> agents call.</h2>
+
+      <div class="grid grid-4" style="margin-top: 24px;">
+        <div class="card dark">
+          <div class="icon">🔍</div>
+          <h4>retrieve_policy</h4>
+          <p>Scoped keyword + heading retrieval over data/policies. Public scope strips internal-only sections.</p>
+        </div>
+        <div class="card dark">
+          <div class="icon">🧠</div>
+          <h4>retrieve_knowledge</h4>
+          <p>Pulls FAQs, tribal engagement tips, and placement best practices for human-centered answers.</p>
+        </div>
+        <div class="card dark">
+          <div class="icon">🗃️</div>
+          <h4>fetch_case</h4>
+          <p>Single-case parameterized fetch from mocked SQL. Joins case + child + placements + visits.</p>
+        </div>
+        <div class="card dark">
+          <div class="icon">🛡️</div>
+          <h4>guard_scope</h4>
+          <p>Role Guard service. Validates userType, attaches access scope, blocks cross-tenant queries.</p>
+        </div>
+        <div class="card dark">
+          <div class="icon">🧹</div>
+          <h4>redact_pii</h4>
+          <p>Regex + keyword PII scrubber that runs on every public-mode response before delivery.</p>
+        </div>
+        <div class="card dark">
+          <div class="icon">🚨</div>
+          <h4>surface_crisis</h4>
+          <p>Detects crisis language → prepends 1-866-END-HARM and 988 resources before any other content.</p>
+        </div>
+        <div class="card dark">
+          <div class="icon">📝</div>
+          <h4>draft_active_efforts</h4>
+          <p>ICWA-specific. Turns case activity into a dated, citable active-efforts log entry.</p>
+        </div>
+        <div class="card dark">
+          <div class="icon">📚</div>
+          <h4>cite_source</h4>
+          <p>Emits [source: path#heading] markers so every claim is traceable back to a real document.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============== 7. KNOWLEDGE GROUNDING ============== -->
+    <section class="slide theme-dark" id="s7">
+      <span class="slide-tag">Knowledge Grounding</span>
+      <span class="slide-num">07 / 11</span>
+      <h3 class="kicker">No hallucinations. Period.</h3>
+      <h2 class="section-h">Grounded on <span class="gradtext">three pillars.</span></h2>
+      <p class="lede">The model never speaks from parametric memory. Every substantive answer is assembled from:</p>
+
+      <div class="ground">
+        <div class="pillar p1">
+          <div>
+            <h4>📜 Policy &amp; Statute</h4>
+            <p>Authoritative law and rule. The non-negotiable layer.</p>
+          </div>
+          <ul>
+            <li>RCW 26.44 — Mandatory Reporting</li>
+            <li>WAC 110-148 — Foster Licensing</li>
+            <li>ICWA (25 U.S.C. § 1901+)</li>
+            <li>Title IV-E record requirements</li>
+          </ul>
+        </div>
+        <div class="pillar p2">
+          <div>
+            <h4>🪶 Tribal &amp; Practice Knowledge</h4>
+            <p>How experienced workers actually do the work — and what tribal partners ask us to honor.</p>
+          </div>
+          <ul>
+            <li>Tribal engagement tips</li>
+            <li>Placement best practices</li>
+            <li>Active-efforts patterns</li>
+            <li>Cultural-context guidance</li>
+          </ul>
+        </div>
+        <div class="pillar p3">
+          <div>
+            <h4>🗃️ Technical / Case Data</h4>
+            <p>Live (mocked) operational data — single-case scoped, role-gated, audit-logged.</p>
+          </div>
+          <ul>
+            <li>cases · children · placements</li>
+            <li>visits · court dates · ICWA flag</li>
+            <li>schema = SQL Server compatible</li>
+            <li>Production path: Azure SQL + RLS</li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="lede" style="margin-top: 24px;">
+        Refusal pattern: <strong>"I don't have an authoritative source for that."</strong> — better than a confident wrong answer.
+      </p>
+    </section>
+
+    <!-- ============== 8. DEMO FLOW ============== -->
+    <section class="slide theme-dark" id="s8">
+      <span class="slide-tag">Demo Flow</span>
+      <span class="slide-num">08 / 11</span>
+      <h3 class="kicker">User → Copilot → Agent Router → Agents → Output</h3>
+      <h2 class="section-h">Watch one query <span class="gradtext">travel the system.</span></h2>
+
+      <div class="flow-row" style="margin-top: 30px;">
+        <div class="flow-col">
+          <div class="node ghost">👤 User<small>"Show placement history for case 10042"</small></div>
+        </div>
+        <div class="arrow"></div>
+        <div class="flow-col">
+          <div class="node ghost">💬 Copilot UI<small>userType + query</small></div>
+        </div>
+        <div class="arrow"></div>
+        <div class="flow-col">
+          <div class="node accent">🛡️ Role Guard<small>Internal? ✅ Allow PII</small></div>
+        </div>
+        <div class="arrow"></div>
+        <div class="flow-col">
+          <div class="node accent">🧭 Agent Router<small>Intent: case</small></div>
+        </div>
+        <div class="arrow"></div>
+        <div class="flow-col">
+          <div class="node warm">🗂️ CaseAgent<small>+ PolicyAgent context</small></div>
+        </div>
+        <div class="arrow"></div>
+        <div class="flow-col">
+          <div class="node ghost">📤 Grounded Answer<small>summary · risks · citations</small></div>
+        </div>
+      </div>
+
+      <div class="grid grid-3" style="margin-top: 40px;">
+        <div class="card dark">
+          <div class="icon">1</div>
+          <h4>Scene 1 — Internal</h4>
+          <p>"Placement history &amp; risks for case 10042." → CaseAgent returns summary, table, risk signals, and [RCW 13.38] / [WAC 110-148-1365] citations.</p>
+        </div>
+        <div class="card dark">
+          <div class="icon">2</div>
+          <h4>Scene 2 — Public</h4>
+          <p>"How do I apply for foster care?" → PublicAssistant returns a 6-step checklist + WAC 110-148 cite. Negative test: case-status query → polite refusal.</p>
+        </div>
+        <div class="card dark">
+          <div class="icon">3</div>
+          <h4>Scene 3 — Same Q, two depths</h4>
+          <p>"Who must report child abuse?" → Public gets plain-language list; Internal gets the same plus procedural depth and timeframes.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============== 9. FEATURES ============== -->
+    <section class="slide theme-light" id="s9">
+      <span class="slide-tag">Features Snapshot</span>
+      <span class="slide-num">09 / 11</span>
+      <h3 class="kicker">What ships in this POC</h3>
+      <h2 class="section-h">Real engineering. <span class="hl">Honest mocks.</span></h2>
+
+      <table class="crisp" style="margin-top: 20px;">
+        <thead>
+          <tr><th>Component</th><th>Status</th><th>Production path</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Agent routing</td><td><span class="chip good">Real</span></td><td>Same code, Azure Functions / Container Apps</td></tr>
+          <tr><td>Role Guard (RBAC)</td><td><span class="chip good">Real</span></td><td>Microsoft Entra ID + role claims</td></tr>
+          <tr><td>Prompt orchestration</td><td><span class="chip good">Real</span></td><td>Azure OpenAI prompt flows</td></tr>
+          <tr><td>Grounding retrieval</td><td><span class="chip good">Real (keyword)</span></td><td>Azure AI Search · hybrid + semantic ranker</td></tr>
+          <tr><td>LLM call</td><td><span class="chip warn">Mocked deterministic</span></td><td>Azure OpenAI GPT-4 family + content filters</td></tr>
+          <tr><td>SQL Server</td><td><span class="chip warn">JSON mock</span></td><td>Azure SQL + parameterized queries + RLS</td></tr>
+          <tr><td>PII redaction</td><td><span class="chip good">Real (regex)</span></td><td>Azure AI Language PII + DLP</td></tr>
+          <tr><td>Auth</td><td><span class="chip warn">Role flag</span></td><td>Entra ID SSO + role claims</td></tr>
+          <tr><td>Logging / audit</td><td><span class="chip warn">stdout</span></td><td>App Insights + Microsoft Sentinel</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ============== 10. ROADMAP ============== -->
+    <section class="slide theme-dark" id="s10">
+      <span class="slide-tag">Roadmap</span>
+      <span class="slide-num">10 / 11</span>
+      <h3 class="kicker">From POC to production</h3>
+      <h2 class="section-h">A staged path — <span class="gradtext">no big-bang rewrites.</span></h2>
+
+      <div class="grid grid-4" style="margin-top: 28px;">
+        <div class="card dark">
+          <div class="icon" style="background: linear-gradient(135deg,#6366f1,#06b6d4);">v0.1</div>
+          <h4>Today — Hackathon POC</h4>
+          <p>3 agents · role guard · grounded retrieval · mocked LLM &amp; SQL · vanilla UI · ICWA-aware demos.</p>
+        </div>
+        <div class="card dark">
+          <div class="icon" style="background: linear-gradient(135deg,#06b6d4,#10b981);">v0.5</div>
+          <h4>Pilot — Single Region</h4>
+          <p>Azure OpenAI · Azure AI Search · Entra ID SSO · pilot with one DCYF office · audit logging to App Insights.</p>
+        </div>
+        <div class="card dark">
+          <div class="icon" style="background: linear-gradient(135deg,#10b981,#f59e0b);">v1.0</div>
+          <h4>Statewide — Production</h4>
+          <p>Azure SQL with RLS · Sentinel SIEM · HIPAA / CJIS / IRS-1075 / WaTech 141.10 review · tribal data agreements.</p>
+        </div>
+        <div class="card dark">
+          <div class="icon" style="background: linear-gradient(135deg,#f59e0b,#ef4444);">v1.x</div>
+          <h4>Evolution</h4>
+          <p>Multi-lingual public mode · voice intake · proactive case alerts · cross-agency policy graph · explainability dashboard.</p>
+        </div>
+      </div>
+
+      <p class="lede" style="margin-top: 28px;">
+        Every mocked component has a documented swap target. Nothing in the POC architecture has to be thrown away.
+      </p>
+    </section>
+
+    <!-- ============== 11. CLOSING ============== -->
+    <section class="slide theme-accent" id="s11">
+      <span class="slide-tag">Closing</span>
+      <span class="slide-num">11 / 11</span>
+      <span class="mark"><span class="dot"></span> CW Policy Assistant</span>
+      <h1 class="display">Better answers. <br/>Safer data. <br/><span style="opacity:0.85;">Stronger families.</span></h1>
+      <p class="lede" style="color: rgba(255,255,255,0.95);">
+        Built in a hackathon. Architected for production. Designed with the people DCYF serves at the center —
+        case workers, families, and the tribal communities whose sovereignty we honor.
+      </p>
+      <div style="display:flex; gap: 14px; flex-wrap: wrap; margin-top: 28px;">
+        <span class="closing-cta">🚀 Try the demo</span>
+        <span class="closing-cta">📖 Read the docs</span>
+        <span class="closing-cta">🤝 Partner with us</span>
+      </div>
+      <p style="margin-top: 36px; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; opacity: 0.85;">
+        Thank you · Questions welcome
+      </p>
+    </section>
+  </div>
+
+  <!-- Navigation -->
+  <div class="footer">
+    <button id="prev" title="Previous (←)">‹</button>
+    <span id="counter">1 / 11</span>
+    <button id="next" title="Next (→)">›</button>
+  </div>
+
+  <script>
+    (function () {
+      const deck = document.getElementById('deck');
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const counter = document.getElementById('counter');
+      const progress = document.getElementById('progress');
+      const prev = document.getElementById('prev');
+      const next = document.getElementById('next');
+
+      function current() {
+        const top = deck.scrollTop;
+        let idx = 0;
+        slides.forEach((s, i) => { if (s.offsetTop <= top + window.innerHeight / 2) idx = i; });
+        return idx;
+      }
+      function go(i) {
+        i = Math.max(0, Math.min(slides.length - 1, i));
+        slides[i].scrollIntoView({ behavior: 'smooth' });
+      }
+      function update() {
+        const i = current();
+        counter.textContent = (i + 1) + ' / ' + slides.length;
+        progress.style.width = ((i + 1) / slides.length * 100) + '%';
+      }
+      deck.addEventListener('scroll', update, { passive: true });
+      prev.addEventListener('click', () => go(current() - 1));
+      next.addEventListener('click', () => go(current() + 1));
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); go(current() + 1); }
+        if (e.key === 'ArrowLeft'  || e.key === 'PageUp')                    { e.preventDefault(); go(current() - 1); }
+        if (e.key === 'Home') { e.preventDefault(); go(0); }
+        if (e.key === 'End')  { e.preventDefault(); go(slides.length - 1); }
+      });
+      update();
+    })();
+  </script>
+</body>
+</html>

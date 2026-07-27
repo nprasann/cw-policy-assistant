@@ -1,0 +1,117 @@
+{
+  "cases": [
+    {
+      "CaseId": 10042,
+      "OpenedDate": "2025-09-14",
+      "ClosedDate": null,
+      "Status": "Open",
+      "CaseworkerId": 7011,
+      "Office": "Region 2 - Spokane",
+      "NextCourtReview": "2026-03-20",
+      "IcwaApplicable": true
+    },
+    {
+      "CaseId": 10075,
+      "OpenedDate": "2026-01-08",
+      "ClosedDate": null,
+      "Status": "Open",
+      "CaseworkerId": 7011,
+      "Office": "Region 4 - Seattle South",
+      "NextCourtReview": "2026-06-12",
+      "IcwaApplicable": false
+    },
+    {
+      "CaseId": 10088,
+      "OpenedDate": "2025-04-22",
+      "ClosedDate": "2026-05-30",
+      "Status": "Closed",
+      "CaseworkerId": 7015,
+      "Office": "Region 3 - Tacoma",
+      "NextCourtReview": null,
+      "IcwaApplicable": false
+    }
+  ],
+  "children": [
+    {
+      "ChildId": 5001,
+      "CaseId": 10042,
+      "FirstName": "Aiyana",
+      "LastName": "Whitefeather",
+      "DateOfBirth": "2018-11-02",
+      "Gender": "Female",
+      "TribalAffil": "Spokane Tribe of Indians",
+      "SpecialNeeds": "Mild asthma; requires inhaler."
+    },
+    {
+      "ChildId": 5002,
+      "CaseId": 10075,
+      "FirstName": "Marcus",
+      "LastName": "Reyes",
+      "DateOfBirth": "2014-06-19",
+      "Gender": "Male",
+      "TribalAffil": null,
+      "SpecialNeeds": null
+    },
+    {
+      "ChildId": 5003,
+      "CaseId": 10088,
+      "FirstName": "Lily",
+      "LastName": "Nguyen",
+      "DateOfBirth": "2020-02-11",
+      "Gender": "Female",
+      "TribalAffil": null,
+      "SpecialNeeds": "Speech therapy ongoing."
+    }
+  ],
+  "caregivers": [
+    { "CaregiverId": 9001, "FullName": "Linda Whitefeather", "CaregiverType": "Kinship", "LicenseStatus": "Pending", "City": "Wellpinit", "State": "WA", "Phone": "509-555-0142" },
+    { "CaregiverId": 9002, "FullName": "Robert & Janet Hayes", "CaregiverType": "Foster", "LicenseStatus": "Active", "City": "Spokane", "State": "WA", "Phone": "509-555-0188" },
+    { "CaregiverId": 9003, "FullName": "Spokane Youth Group Home", "CaregiverType": "Group", "LicenseStatus": "Active", "City": "Spokane", "State": "WA", "Phone": "509-555-0199" },
+    { "CaregiverId": 9004, "FullName": "Maria Reyes",      "CaregiverType": "Parent",  "LicenseStatus": "NotApplicable", "City": "Kent", "State": "WA", "Phone": "253-555-0102" },
+    { "CaregiverId": 9005, "FullName": "Tom & Diane Patel", "CaregiverType": "Foster",  "LicenseStatus": "Active", "City": "Federal Way", "State": "WA", "Phone": "253-555-0144" },
+    { "CaregiverId": 9006, "FullName": "Carla Nguyen",     "CaregiverType": "Parent",  "LicenseStatus": "NotApplicable", "City": "Tacoma", "State": "WA", "Phone": "253-555-0177" }
+  ],
+  "placements": [
+    {
+      "PlacementId": 8001, "ChildId": 5001, "CaregiverId": 9001,
+      "StartDate": "2025-09-14", "EndDate": "2025-11-30",
+      "PlacementType": "Kinship",
+      "EndReason": "Disruption - caregiver health emergency",
+      "IcwaCompliant": true
+    },
+    {
+      "PlacementId": 8002, "ChildId": 5001, "CaregiverId": 9003,
+      "StartDate": "2025-12-01", "EndDate": "2026-01-20",
+      "PlacementType": "Group",
+      "EndReason": "Stepdown to foster home",
+      "IcwaCompliant": false
+    },
+    {
+      "PlacementId": 8003, "ChildId": 5001, "CaregiverId": 9002,
+      "StartDate": "2026-01-21", "EndDate": null,
+      "PlacementType": "Foster",
+      "EndReason": null,
+      "IcwaCompliant": false
+    },
+    {
+      "PlacementId": 8010, "ChildId": 5002, "CaregiverId": 9005,
+      "StartDate": "2026-01-08", "EndDate": null,
+      "PlacementType": "Foster",
+      "EndReason": null,
+      "IcwaCompliant": null
+    },
+    {
+      "PlacementId": 8020, "ChildId": 5003, "CaregiverId": 9006,
+      "StartDate": "2026-05-30", "EndDate": null,
+      "PlacementType": "Trial-Home-Visit",
+      "EndReason": null,
+      "IcwaCompliant": null
+    }
+  ],
+  "visits": [
+    { "VisitId": 7001, "ChildId": 5001, "VisitDate": "2025-12-15T15:00:00", "VisitType": "Parent", "Attended": true,  "Notes": "Positive interaction." },
+    { "VisitId": 7002, "ChildId": 5001, "VisitDate": "2026-01-10T15:00:00", "VisitType": "Parent", "Attended": false, "Notes": "Parent did not show." },
+    { "VisitId": 7003, "ChildId": 5001, "VisitDate": "2026-02-05T15:00:00", "VisitType": "Sibling","Attended": true,  "Notes": "Joint sibling visit at park." },
+    { "VisitId": 7010, "ChildId": 5002, "VisitDate": "2026-02-20T17:00:00", "VisitType": "Parent", "Attended": true,  "Notes": "Supervised visit." }
+  ]
+}

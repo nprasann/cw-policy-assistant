@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CW Policy Assistant — DCYF POC</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">WA · DCYF</span>
+      <h1>CW Policy Assistant</h1>
+      <span class="badge">POC</span>
+    </div>
+    <div class="role-switch">
+      <label>I am:</label>
+      <button id="role-internal" class="role-btn active" data-role="internal">
+        🛡️ Internal (Case Worker)
+      </button>
+      <button id="role-public" class="role-btn" data-role="public">
+        👋 Public (Family / Applicant)
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section id="chat" class="chat">
+      <div id="messages" class="messages">
+        <div class="message system">
+          <div class="bubble">
+            <p>Welcome. Choose a role above, then ask a question.</p>
+            <p><strong>Try (Internal):</strong> <em>"Show placement history and risks for case 10042."</em></p>
+            <p><strong>Try (Public):</strong> <em>"How do I apply for a foster care license in Washington?"</em></p>
+          </div>
+        </div>
+      </div>
+
+      <form id="composer" class="composer">
+        <textarea
+          id="query"
+          rows="2"
+          placeholder="Ask about policies, cases, foster licensing…"
+          required
+        ></textarea>
+        <button type="submit" id="send">Send</button>
+      </form>
+    </section>
+
+    <aside class="sidebar">
+      <h3>Active Scope</h3>
+      <div id="scope" class="scope-box">internal</div>
+
+      <h3>Last Agent</h3>
+      <div id="last-agent" class="scope-box">—</div>
+
+      <h3>Citations</h3>
+      <ul id="citations" class="citations"></ul>
+
+      <h3>Backend</h3>
+      <div class="scope-box mono">
+        <span id="backend-status">unknown</span><br/>
+        <small>http://localhost:8000</small>
+      </div>
+    </aside>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
